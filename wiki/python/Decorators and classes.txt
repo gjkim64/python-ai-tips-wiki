@@ -1,0 +1,52 @@
+Decorators and classes
+
+1.  @classmethod decorator in Python binds a method to the class itself rather than to a specific object instance.
+Instead of receiving the instance (self) as its first automatic argument, a class method receives the class (cls).
+Primary Uses of @classmethod
+
+• Alternative Constructors (Factory Methods). Because Python only allows one __init__ method per class, 
+@classmethod is the standard way to provide multiple ways to create an object (such as parsing a string, 
+dictionary, or JSON payload).
+
+from datetime import date
+
+class Person:
+    def __init__(self, name: str, age: int):
+        self.name = name
+        self.age = age
+
+    @classmethod
+    def from_birth_year(cls, name: str, birth_year: int):
+        current_year = date.today().year
+        # Calls cls(...) instead of Person(...) so subclasses work properly
+        return cls(name, current_year - birth_year)
+
+2. The @dataclass decorator in Python automatically generates repetitive boilerplate code for classes that primarily store data.
+
+What @dataclass Automatically Generates
+
+Without @dataclass, creating a clean data-holding class requires writing several repetitive "dunder" 
+(double underscore) methods manually. Applying @dataclass builds these automatically:
+• __init__(). Creates a constructor using your defined attributes in the exact order they are written.
+• __repr__(). Generates a readable string representation showing the class name and all field values when you print or inspect the object.
+• __eq__(). Enables value-based equality checks (obj1 == obj2) by comparing all fields rather than checking if two variables point to the exact same memory address.
+
+from dataclasses import dataclass
+
+@dataclass
+class Product:
+    name: str
+    price: float
+    in_stock: bool = True
+
+Otherwise, I have to make init, repr and eq myself.
+
+
+3. @property
+
+    @property
+    def tracked(self) -> bool:
+        return self.beat_times is not None
+
+use tracked like an attribute without ()
+-> just hints for data type returned
