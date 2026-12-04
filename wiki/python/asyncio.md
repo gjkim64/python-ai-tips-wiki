@@ -1,5 +1,7 @@
 # Python `asyncio` Notes
 
+https://realpython.com/async-io-python/#a-first-look-at-async-io
+
 ## Concurrency Models in Python
 
 | Paradigm | Execution Style | Standard Packages |
